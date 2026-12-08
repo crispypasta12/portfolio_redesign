@@ -7,6 +7,7 @@ import { ContainerScroll } from "@/components/ui/container-scroll-animation";
 import { GlassEffect, GlassFilter } from "@/components/ui/liquid-glass";
 import { GlowCard } from "@/components/ui/spotlight-card";
 import RadialOrbitalTimeline, { type RadialTimelineItem, type RadialTimelineRingMeta } from "@/components/ui/radial-orbital-timeline";
+import { LOCATION, SHOW_LOCATION } from "@/content/site";
 
 type Highlight = {
   title: string;
@@ -1058,8 +1059,9 @@ function Hero({ totalCitations }: { totalCitations: number }) {
         </div>
         <span className="hero-badge">
           <span className="badge-dot" />
-          Open to embedded &amp; platform roles
+          Available for firmware &amp; device engineering — contract or full-time
         </span>
+        {SHOW_LOCATION ? <p className="hero-location">{LOCATION}</p> : null}
         <h1 className="hero-title">{headline}</h1>
         <p className="hero-subline">
           {typed}
@@ -1067,7 +1069,7 @@ function Hero({ totalCitations }: { totalCitations: number }) {
         </p>
         <p className="hero-supporting">
           I build BSPs, peripheral drivers, OTA flows, and connected-device firmware for STM32 and
-          Silicon Labs platforms across BLE, Cellular, GNSS, MQTT, and cloud telemetry. My
+          Silicon Labs platforms — and I design and print the enclosures they ship in. My
           background also includes IEEE-published research in cyber-physical systems security.
         </p>
         <div className="hero-actions">
@@ -3304,15 +3306,16 @@ function CallToAction() {
         <div className="cta-card">
           <div className="cta-glow" />
           <div>
-            <h2>Looking for an embedded systems engineer who ships?</h2>
+            <h2>Let&apos;s talk about your device.</h2>
             <p>
-              BSP development, device drivers, firmware from silicon to cloud — open to full-time
-              embedded or platform engineering roles.
+              Firmware, connectivity, and enclosure — from silicon to cloud to the box it ships in.
+              I take on contract and consulting work, and I&apos;m open to the right full-time
+              embedded or platform role.
             </p>
           </div>
           <div className="cta-actions">
             <a href="mailto:raqueed@outlook.com" className="button button-primary">
-              Get in touch
+              Start a conversation
             </a>
             <a href="/uploads/CV_Raqueed.pdf" className="button button-secondary" download>
               Download CV
