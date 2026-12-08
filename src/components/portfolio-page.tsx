@@ -2949,19 +2949,6 @@ function Publications({ totalCitations }: { totalCitations: number }) {
           <span className="publication-stat-label">i10-index</span>
         </div>
       </div>
-      <Reveal>
-        <aside className="research-callout" aria-label="Why this research matters for hardware">
-          <span className="research-callout-label">Why this matters for hardware</span>
-          <p>
-            The questions this research asks about smart-inverter firmware apply to any fielded
-            device. Secure boot, signed updates, and device identity are what separate a product from
-            a liability.
-          </p>
-          <a href="#capability-security" className="inline-link">
-            Secure firmware &amp; device hardening →
-          </a>
-        </aside>
-      </Reveal>
       <div className="publication-list">
         {publications.map((publication, index) => {
           const isOpen = expandedIndex === index;
