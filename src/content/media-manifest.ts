@@ -9,14 +9,14 @@
 // Components never need to change. A "pending" slot renders a labelled placeholder;
 // a "ready" slot whose file fails to load falls back to the same placeholder.
 
-export type MediaSection = "fabrication" | "work";
+export type MediaSection = "work";
 
 export type MediaAsset = {
   id: string;
   section: MediaSection;
   kind: "image" | "video";
   status: "pending" | "ready";
-  /** Path under /public without extension, e.g. "/media/fabrication/batch-trays". */
+  /** Path under /public without extension, e.g. "/media/work/bench". */
   base: string;
   /** Alt text for images, or a description of the clip for videos. */
   alt: string;
@@ -32,64 +32,6 @@ export type MediaAsset = {
 export const SHORT_CLIP_MAX_SECONDS = 15;
 
 export const mediaManifest: MediaAsset[] = [
-  // ── Hardware & Fabrication ────────────────────────────────────────────────
-  {
-    id: "fab-enclosure-board",
-    section: "fabrication",
-    kind: "image",
-    status: "pending",
-    base: "/media/fabrication/enclosure-and-board",
-    alt: "A printed enclosure open beside the circuit board it was designed to house",
-    caption: "Firmware meets fabrication: the board and the enclosure designed around it.",
-    aspect: [16, 10],
-    shotNote: "Enclosure and board together, the firmware-meets-fabrication shot",
-  },
-  {
-    id: "fab-p1s-timelapse",
-    section: "fabrication",
-    kind: "video",
-    status: "pending",
-    base: "/media/fabrication/p1s-timelapse",
-    alt: "Time-lapse of a Bambu Lab P1S printing an enclosure part",
-    caption: "Bambu Lab P1S mid-print (time-lapse).",
-    aspect: [16, 9],
-    durationSeconds: 12,
-    shotNote: "Bambu P1S mid-print, time-lapse (≤15s so it loops)",
-  },
-  {
-    id: "fab-batch-trays",
-    section: "fabrication",
-    kind: "image",
-    status: "pending",
-    base: "/media/fabrication/batch-trays",
-    alt: "Pump-shaped desk holders from a 300-unit production run, laid out in trays",
-    caption: "Part of the 300-unit batch, staged in trays.",
-    aspect: [4, 3],
-    shotNote: "The 300-unit client batch: parts in bulk, in trays",
-  },
-  {
-    id: "fab-wall-panel",
-    section: "fabrication",
-    kind: "image",
-    status: "pending",
-    base: "/media/fabrication/tile-wall-panel",
-    alt: "Assembled modular wall panel made of repeating printed tiles, roughly 4 by 7 feet",
-    caption: "The assembled tile wall panel, roughly 4 × 7 ft.",
-    aspect: [4, 3],
-    shotNote: "The modular tile wall panel, assembled",
-  },
-  {
-    id: "fab-printsphere",
-    section: "fabrication",
-    kind: "image",
-    status: "pending",
-    base: "/media/fabrication/printsphere",
-    alt: "PrintSphere: an ESP32-S3 AMOLED display in a printed housing showing live print status",
-    caption: "PrintSphere showing live print status from the P1S over LAN MQTT.",
-    aspect: [4, 3],
-    shotNote: "PrintSphere: ESP32-S3 AMOLED display showing live print status",
-  },
-
   // ── Signature Work tabs ───────────────────────────────────────────────────
   {
     id: "work-dma-uart",

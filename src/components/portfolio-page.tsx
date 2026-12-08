@@ -10,7 +10,6 @@ import RadialOrbitalTimeline, { type RadialTimelineItem, type RadialTimelineRing
 import { LOCATION, SHOW_LOCATION } from "@/content/site";
 import { Reveal, SectionHeading } from "@/components/ui/section-primitives";
 import { Capabilities } from "@/components/sections/capabilities";
-import { Fabrication } from "@/components/sections/fabrication";
 import { OffTheClock } from "@/components/sections/off-the-clock";
 import { navSectionIds, navSections } from "@/content/sections";
 import { WorkMediaStrip } from "@/components/media/work-media-strip";
@@ -511,11 +510,11 @@ const publications: Publication[] = [
   {
     title:
       "Ransomware Attack Modeling and Artificial Intelligence-Based Ransomware Detection for Digital Substations",
-    authors: "S. R. B. Alvee, B. Ahn, T. Kim, Y. Su, Y. Youn, M. Ryu",
-    venue: "IEEE Workshop on the Electronic Grid (eGRID)",
+    authors: "S. R. B. Alvee, B. Ahn, T. Kim, Y. Su, Y. W. Youn, M. H. Ryu",
+    venue: "6th IEEE Workshop on the Electronic Grid (eGRID)",
     location: "New Orleans, LA, USA",
     year: "2021",
-    citations: 43,
+    citations: 47,
     doi: "https://doi.org/10.1109/eGRID52793.2021.9662158",
     funding: "DOE (DE-EE0009026) | NSF (EEC-1359414) | KERI",
     abstract:
@@ -525,11 +524,11 @@ const publications: Publication[] = [
   {
     title:
       "Device-Centric Firmware Malware Detection for Smart Inverters using Deep Transfer Learning",
-    authors: "S. R. B. Alvee, B. Ahn, S. Ahmad, K.-T. Kim, T. Kim, J. Zeng",
+    authors: "S. R. B. Alvee, B. H. Ahn, S. Ahmad, K. T. Kim, T. Kim, J. Zeng",
     venue: "IEEE Design Methodologies Conference (DMC)",
     location: "Bath, United Kingdom",
     year: "2022",
-    citations: 15,
+    citations: 18,
     doi: "https://doi.org/10.1109/DMC55175.2022.9906538",
     funding: null,
     abstract:
@@ -539,11 +538,11 @@ const publications: Publication[] = [
   {
     title:
       "Advanced Persistent Threat (APT)-Style Attack Modeling and Testbed for Power Transformer Diagnosis System in a Substation",
-    authors: "S. Ahmad, B. Ahn, S. R. B. Alvee, D. Trevino, T. Kim, Y. Youn, M. H. Ryu",
-    venue: "IEEE Power & Energy Society ISGT",
+    authors: "S. Ahmad, B. H. Ahn, S. R. B. Alvee, D. Trevino, T. Kim, Y. W. Youn, M. H. Ryu",
+    venue: "IEEE Power & Energy Society Innovative Smart Grid Technologies (ISGT)",
     location: "New Orleans, LA, USA",
     year: "2022",
-    citations: 13,
+    citations: 15,
     doi: "https://doi.org/10.1109/ISGT50606.2022.9817518",
     funding: "Korea Electrotechnology Research Institute (KERI)",
     abstract:
@@ -553,10 +552,10 @@ const publications: Publication[] = [
   {
     title: "Ransomware Security Threat Modeling for Photovoltaic Systems",
     authors: "Y. Su, B. Ahn, S. R. B. Alvee, T. Kim, J. Choi, S. C. Smith",
-    venue: "IEEE Workshop on the Electronic Grid (eGRID)",
+    venue: "6th IEEE Workshop on the Electronic Grid (eGRID)",
     location: "New Orleans, LA, USA",
     year: "2021",
-    citations: 13,
+    citations: 14,
     doi: "https://doi.org/10.1109/eGRID52793.2021.9662163",
     funding: "NSF (EEC-1359414)",
     abstract:
@@ -566,8 +565,8 @@ const publications: Publication[] = [
   {
     title:
       "On-Body Humidity Sensing Antenna with Polyimide for BAN Applications over 5G Networks",
-    authors: "M. M. Rahman, M. A. Nayeem, S. Nahid, S. R. Bin Alvee, R. R. Hasan, M. A. Rahman",
-    venue: "IEEE IEMTRONICS",
+    authors: "M. M. Rahman, M. A. Nayeem, S. Nahid, S. R. B. Alvee, R. R. Hasan, M. A. Rahman",
+    venue: "IEEE International IoT, Electronics and Mechatronics Conference (IEMTRONICS)",
     location: "Vancouver, BC, Canada",
     year: "2020",
     citations: 7,
@@ -934,19 +933,7 @@ function Hero({ totalCitations }: { totalCitations: number }) {
           <div className="hero-avatar-wrap">
             <img src="/uploads/avatar.webp" alt="Syed Raqueed" className="hero-avatar" />
           </div>
-          <div className="hero-float-card hero-float-card-right">
-            <span className="hero-float-label">stack</span>
-            <strong>STM32 · FreeRTOS · BLE</strong>
-          </div>
-          <div className="hero-float-card hero-float-card-left">
-            <span className="hero-float-label">focus</span>
-            <strong>BSP · Drivers · OTA</strong>
-          </div>
         </div>
-        <span className="hero-badge">
-          <span className="badge-dot" />
-          Available for firmware &amp; device engineering — contract or full-time
-        </span>
         {SHOW_LOCATION ? <p className="hero-location">{LOCATION}</p> : null}
         <h1 className="hero-title">{headline}</h1>
         <p className="hero-subline">
@@ -3287,8 +3274,6 @@ export function PortfolioPage() {
             <TechStack />
             <div className="divider" />
             <Highlights />
-            <div className="divider" />
-            <Fabrication />
             <div className="divider" />
             <Experience />
             <div className="divider" />
