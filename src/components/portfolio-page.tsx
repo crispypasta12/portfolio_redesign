@@ -8,6 +8,9 @@ import { GlassEffect, GlassFilter } from "@/components/ui/liquid-glass";
 import { GlowCard } from "@/components/ui/spotlight-card";
 import RadialOrbitalTimeline, { type RadialTimelineItem, type RadialTimelineRingMeta } from "@/components/ui/radial-orbital-timeline";
 import { LOCATION, SHOW_LOCATION } from "@/content/site";
+import { Reveal, SectionHeading } from "@/components/ui/section-primitives";
+import { Capabilities } from "@/components/sections/capabilities";
+import { navSectionIds, navSections } from "@/content/sections";
 
 type Highlight = {
   title: string;
@@ -74,16 +77,6 @@ const typedPhrases = [
   "STM32 | Silicon Labs | FreeRTOS | BLE | AWS IoT",
 ];
 
-const sectionIds = ["hero", "work", "experience", "about", "publications", "hobbies", "contact"];
-const navItems = [
-  ["hero", "Home"],
-  ["work", "Work"],
-  ["experience", "Experience"],
-  ["about", "About"],
-  ["publications", "Research"],
-  ["hobbies", "Hobbies & Life"],
-  ["contact", "Contact"],
-] as const;
 
 const highlights: Highlight[] = [
   {
@@ -700,31 +693,6 @@ const testimonials: Testimonial[] = [
   },
 ];
 
-function useInView<T extends HTMLElement>(threshold = 0.12) {
-  const ref = useRef<T | null>(null);
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const node = ref.current;
-    if (!node) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold },
-    );
-
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, [threshold]);
-
-  return { ref, isVisible };
-}
-
 function useTypewriter(phrases: string[], speed = 52) {
   const [display, setDisplay] = useState("");
   const [phraseIndex, setPhraseIndex] = useState(0);
@@ -913,48 +881,6 @@ function CircuitCanvas() {
   return <canvas ref={ref} className="hero-canvas" />;
 }
 
-function Reveal({
-  children,
-  delay = 0,
-  className = "",
-}: {
-  children: React.ReactNode;
-  delay?: number;
-  className?: string;
-}) {
-  const { ref, isVisible } = useInView<HTMLDivElement>();
-
-  return (
-    <div
-      ref={ref}
-      className={`reveal ${isVisible ? "in" : ""} ${className}`.trim()}
-      style={{ transitionDelay: `${delay}s` }}
-    >
-      {children}
-    </div>
-  );
-}
-
-function SectionHeading({
-  label,
-  title,
-  subtitle,
-}: {
-  label: string;
-  title: string;
-  subtitle?: string;
-}) {
-  return (
-    <div className="section-head">
-      <Reveal>
-        <span className="section-label">{label}</span>
-        <h2 className="section-title">{title}</h2>
-        {subtitle ? <p className="section-subtitle">{subtitle}</p> : null}
-      </Reveal>
-    </div>
-  );
-}
-
 function Hero({ totalCitations }: { totalCitations: number }) {
   const typed = useTypewriter(typedPhrases, 50);
   const heroRef = useRef<HTMLElement | null>(null);
@@ -1117,7 +1043,7 @@ function Hero({ totalCitations }: { totalCitations: number }) {
           </a>
         </div>
       </div>
-      <a href="#stack" className="scroll-hint" aria-label="Scroll to tech stack">
+      <a href="#capabilities" className="scroll-hint" aria-label="Scroll to capabilities">
         <span>scroll</span>
         <span className="scroll-line" />
       </a>
@@ -3059,6 +2985,18 @@ function Publications({ totalCitations }: { totalCitations: number }) {
           <span className="publication-stat-label">i10-index</span>
         </div>
       </div>
+      <Reveal>
+        <aside className="research-callout" aria-label="Why this research matters for hardware">
+          <span className="research-callout-label">Why this matters for hardware</span>
+          <p>
+            The same questions apply to any fielded device. Secure boot, signed updates, and device
+            identity are what separate a product from a liability.
+          </p>
+          <a href="#capability-security" className="inline-link">
+            Secure firmware &amp; device hardening →
+          </a>
+        </aside>
+      </Reveal>
       <div className="publication-list">
         {publications.map((publication, index) => {
           const isOpen = expandedIndex === index;
@@ -3328,7 +3266,7 @@ function CallToAction() {
 }
 
 export function PortfolioPage() {
-  const activeSection = useActiveSection(sectionIds);
+  const activeSection = useActiveSection(navSectionIds);
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
 
   const totalCitations = publications.reduce((sum, pub) => sum + (pub.citations ?? 0), 0);
@@ -3358,7 +3296,7 @@ export function PortfolioPage() {
         </a>
         <GlassEffect className="nav-glass" contentClassName="nav-glass-content">
           <ul className="nav-links">
-            {navItems.map(([id, label]) => (
+            {navSections.map(({ id, label }) => (
               <li key={id}>
                 <a href={`#${id}`} className={activeSection === id ? "is-active" : ""}>
                   {label}
@@ -3381,7 +3319,7 @@ export function PortfolioPage() {
         </button>
         {isMobileNavOpen ? <button type="button" className="mobile-nav-backdrop" aria-label="Close navigation menu" onClick={closeMobileNav} /> : null}
         <div id="mobile-navigation" className={`mobile-nav-panel${isMobileNavOpen ? " is-open" : ""}`}>
-          {navItems.map(([id, label]) => (
+          {navSections.map(({ id, label }) => (
             <a key={id} href={`#${id}`} className={activeSection === id ? "is-active" : ""} onClick={closeMobileNav}>
               {label}
             </a>
@@ -3394,6 +3332,8 @@ export function PortfolioPage() {
         <div className="post-hero-region">
           <BGPattern variant="grid" mask="fade-y" size={34} fill="rgba(255, 255, 255, 0.055)" />
           <div className="post-hero-content">
+            <div className="divider" />
+            <Capabilities />
             <div className="divider" />
             <TechStack />
             <div className="divider" />
