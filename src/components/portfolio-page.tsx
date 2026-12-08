@@ -2966,8 +2966,9 @@ function Publications({ totalCitations }: { totalCitations: number }) {
         <aside className="research-callout" aria-label="Why this research matters for hardware">
           <span className="research-callout-label">Why this matters for hardware</span>
           <p>
-            The same questions apply to any fielded device. Secure boot, signed updates, and device
-            identity are what separate a product from a liability.
+            The questions this research asks about smart-inverter firmware apply to any fielded
+            device. Secure boot, signed updates, and device identity are what separate a product from
+            a liability.
           </p>
           <a href="#capability-security" className="inline-link">
             Secure firmware &amp; device hardening →
