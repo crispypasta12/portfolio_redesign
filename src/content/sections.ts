@@ -18,8 +18,9 @@ export const siteSections: readonly SiteSection[] = [
   { id: "experience", label: "Experience", inNav: true },
   { id: "about", label: "About", inNav: true },
   { id: "publications", label: "Research", inNav: true },
-  { id: "hobbies", label: "Hobbies & Life", inNav: true },
   { id: "contact", label: "Contact", inNav: true },
+  // Kept as an anchor so existing #hobbies links still land; no longer in the nav.
+  { id: "hobbies", label: "Off the clock", inNav: false },
 ];
 
 export const navSections = siteSections.filter((section) => section.inNav);

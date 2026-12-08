@@ -4896,78 +4896,6 @@ img {
     0 10px 24px rgba(0, 0, 0, 0.14);
 }
 
-.hobbies-grid {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.hobby-card {
-  position: relative;
-  min-height: 220px;
-  overflow: hidden;
-  border: 1px solid var(--glass-border);
-  border-radius: 20px;
-  background: var(--bg-alt);
-}
-
-.hobby-card {
-  grid-column: span 4;
-}
-
-.hobby-visual {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  background:
-    radial-gradient(60% 60% at 50% 40%, rgba(210, 140, 0, 0.14), transparent 70%),
-    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0 0 / 22px 22px,
-    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0 0 / 22px 22px,
-    var(--bg-alt);
-}
-
-.hobby-icon {
-  width: 42%;
-  max-width: 150px;
-  fill: none;
-  stroke: rgba(210, 140, 0, 0.85);
-  stroke-width: 2.4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  filter: drop-shadow(0 0 14px rgba(210, 140, 0, 0.35));
-  transition: transform 0.35s ease;
-}
-
-.hobby-card:hover .hobby-icon {
-  transform: scale(1.06);
-}
-
-.hobby-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.35s ease;
-}
-
-.hobby-card:hover .hobby-image {
-  transform: scale(1.05);
-}
-
-.hobby-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, transparent 40%, rgba(8, 10, 16, 0.86));
-}
-
-.hobby-label {
-  position: absolute;
-  left: 18px;
-  bottom: 16px;
-  font-size: 1rem;
-  font-weight: 600;
-}
-
 .testimonial-section {
   overflow: hidden;
 }
@@ -5421,14 +5349,6 @@ img {
     grid-template-columns: 1fr;
   }
 
-  .hobby-card {
-    grid-column: span 6 !important;
-  }
-
-  .hobby-card:last-child:nth-child(odd) {
-    grid-column: 1 / -1 !important;
-  }
-
   .dma-feature-card {
     grid-template-columns: 1fr;
     height: auto;
@@ -5779,10 +5699,6 @@ img {
 
   .hero-supporting {
     font-size: 0.92rem;
-  }
-
-  .hobby-card {
-    grid-column: 1 / -1 !important;
   }
 
   .cta-card {
@@ -6660,5 +6576,114 @@ img {
 @media (max-width: 640px) {
   .work-media-strip {
     grid-template-columns: 112px minmax(0, 1fr);
+  }
+}
+
+/* Off the clock (// off the clock): compact strip below the closing CTA */
+.off-the-clock {
+  padding-top: 8px;
+  padding-bottom: 56px;
+  scroll-margin-top: 100px;
+}
+
+.off-the-clock-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 28px;
+  padding: 18px 22px;
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  background: var(--glass);
+}
+
+.off-the-clock-head {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.off-the-clock-head .section-label {
+  margin-bottom: 0;
+}
+
+.off-the-clock-title {
+  margin: 0;
+  color: var(--fg);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.off-the-clock-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.off-the-clock-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 13px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.045);
+  color: var(--fg-muted);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+}
+
+.off-the-clock-item svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (max-width: 640px) {
+  .off-the-clock-head {
+    flex-direction: column;
+    gap: 4px;
+  }
+}
+
+/* Nav collapse: the desktop pill needs ~950px for eight items (it already overflowed
+   at 821–930px with the old seven), so switch to the hamburger at 1040px. */
+@media (max-width: 1040px) {
+  .nav {
+    min-height: 80px;
+    padding: 16px 20px;
+  }
+
+  .nav-glass,
+  .nav-links {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: grid;
+  }
+
+  .mobile-nav-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 101;
+    display: block;
+    border: 0;
+    background: transparent;
+    cursor: default;
+  }
+
+  .mobile-nav-panel.is-open {
+    display: grid;
+    gap: 2px;
   }
 }
