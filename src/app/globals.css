@@ -6272,3 +6272,234 @@ img {
     padding: 18px;
   }
 }
+
+/* Media primitives (src/components/media) */
+.media-frame {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  min-width: 0;
+}
+
+.media-open,
+.media-video-wrap,
+.media-placeholder-box {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  background: var(--bg-alt);
+}
+
+.media-open {
+  padding: 0;
+  color: inherit;
+  cursor: zoom-in;
+}
+
+.media-open:focus-visible,
+.media-ambient-toggle:focus-visible,
+.lightbox-close:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.media-image,
+.media-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+.media-open:hover .media-image {
+  transform: scale(1.03);
+}
+
+.media-expand-hint {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: rgba(8, 10, 16, 0.6);
+  color: var(--fg);
+  font-size: 0.9rem;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.media-open:hover .media-expand-hint,
+.media-open:focus-visible .media-expand-hint {
+  opacity: 1;
+}
+
+.media-play {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 58px;
+  height: 58px;
+  border: 1px solid rgba(210, 140, 0, 0.55);
+  border-radius: 999px;
+  background: rgba(8, 10, 16, 0.62);
+  box-shadow: 0 0 30px rgba(210, 140, 0, 0.3);
+  transform: translate(-50%, -50%);
+}
+
+.media-play::after {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 54%;
+  border-style: solid;
+  border-width: 9px 0 9px 15px;
+  border-color: transparent transparent transparent var(--accent);
+  transform: translate(-50%, -50%);
+}
+
+.is-thumb .media-play {
+  width: 34px;
+  height: 34px;
+}
+
+.is-thumb .media-play::after {
+  border-width: 6px 0 6px 10px;
+}
+
+.media-ambient-toggle {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: rgba(8, 10, 16, 0.66);
+  color: var(--fg);
+  cursor: pointer;
+  font-size: 0.7rem;
+}
+
+.media-caption {
+  color: var(--fg-muted);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+}
+
+/* Placeholder: obviously a slot, never a broken image or a collapsed box */
+.media-placeholder-box {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  padding: 18px;
+  border: 1px dashed rgba(210, 140, 0, 0.4);
+  background:
+    repeating-linear-gradient(135deg, rgba(210, 140, 0, 0.05) 0 10px, transparent 10px 20px),
+    var(--bg-alt);
+  text-align: center;
+}
+
+.media-placeholder-kind {
+  color: var(--accent);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.media-placeholder-note {
+  max-width: 34ch;
+  color: var(--fg-muted);
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
+.media-placeholder-file {
+  color: var(--fg-faint);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.66rem;
+  word-break: break-all;
+}
+
+.is-thumb .media-placeholder-box {
+  padding: 8px;
+}
+
+.is-thumb .media-placeholder-kind {
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+}
+
+/* Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(4, 6, 10, 0.86);
+  backdrop-filter: blur(8px);
+  animation: image-fade 0.2s ease;
+}
+
+.lightbox-dialog {
+  position: relative;
+  width: min(100%, 1280px);
+  max-height: 100%;
+}
+
+.lightbox-figure {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+}
+
+.lightbox-media {
+  display: block;
+  width: 100%;
+  max-height: calc(100vh - 120px);
+  object-fit: contain;
+  border-radius: 12px;
+  background: #000;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  background: var(--card-solid);
+  color: var(--fg);
+  cursor: pointer;
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+@media (max-width: 640px) {
+  .lightbox {
+    padding: 12px;
+  }
+
+  .lightbox-close {
+    top: -6px;
+    right: -2px;
+  }
+}
