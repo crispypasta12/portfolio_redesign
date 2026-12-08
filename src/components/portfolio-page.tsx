@@ -12,6 +12,7 @@ import { Reveal, SectionHeading } from "@/components/ui/section-primitives";
 import { Capabilities } from "@/components/sections/capabilities";
 import { Fabrication } from "@/components/sections/fabrication";
 import { navSectionIds, navSections } from "@/content/sections";
+import { WorkMediaStrip } from "@/components/media/work-media-strip";
 
 type Highlight = {
   title: string;
@@ -1220,6 +1221,7 @@ function DmaProjectHighlight() {
             </span>
           ))}
         </motion.div>
+        <WorkMediaStrip id="work-dma-uart" />
       </div>
       <motion.div
         className="dma-feature-visual"
@@ -1478,6 +1480,7 @@ function TestFrameworkProjectHighlight() {
             </span>
           ))}
         </motion.div>
+        <WorkMediaStrip id="work-test-framework" />
       </div>
       <motion.div
         className="test-framework-feature-visual"
@@ -1723,6 +1726,7 @@ function MemoryMapProjectHighlight() {
             </span>
           ))}
         </motion.div>
+        <WorkMediaStrip id="work-memory-map" />
       </div>
       <motion.div
         className="memmap-feature-visual"
@@ -1961,6 +1965,7 @@ function BleScanProjectHighlight() {
             </span>
           ))}
         </motion.div>
+        <WorkMediaStrip id="work-ble-scan" />
       </div>
       <motion.div
         className="ble-scan-feature-visual"
@@ -2236,6 +2241,7 @@ function IotLoggerProjectHighlight() {
             </span>
           ))}
         </motion.div>
+        <WorkMediaStrip id="work-iot-logger" />
       </div>
       <motion.div
         className="iot-logger-feature-visual"
@@ -2257,6 +2263,9 @@ function Highlights() {
   );
   const [activeIndex, setActiveIndex] = useState(defaultProjectIndex);
   const [hasManualSelection, setHasManualSelection] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
+  const [hasFocusWithin, setHasFocusWithin] = useState(false);
+  const reduceMotion = useReducedMotion();
 
   const selectHighlight = useCallback((index: number) => {
     setHasManualSelection(true);
@@ -2264,14 +2273,17 @@ function Highlights() {
   }, []);
 
   useEffect(() => {
-    if (hasManualSelection) return;
+    // Rotation stops for good after a manual pick, never runs under reduced motion, and pauses
+    // while the pointer or keyboard focus is inside (including an open lightbox, whose React
+    // focus events bubble back here through the portal).
+    if (hasManualSelection || reduceMotion || isHovered || hasFocusWithin) return;
 
     const timer = window.setInterval(() => {
       setActiveIndex((value) => (value + 1) % highlights.length);
     }, 6500);
 
     return () => window.clearInterval(timer);
-  }, [hasManualSelection]);
+  }, [hasManualSelection, reduceMotion, isHovered, hasFocusWithin]);
 
   const active = highlights[activeIndex];
 
@@ -2284,7 +2296,13 @@ function Highlights() {
       />
       <ContainerScroll>
         <div className="signature-scroll-content">
-          <div className="carousel carousel-full">
+          <div
+            className="carousel carousel-full"
+            onMouseEnter={() => setIsHovered(true)}
+            onMouseLeave={() => setIsHovered(false)}
+            onFocus={() => setHasFocusWithin(true)}
+            onBlur={() => setHasFocusWithin(false)}
+          >
             {active.featured === "iot-logger" ? (
               <IotLoggerProjectHighlight />
             ) : active.featured === "memory-map" ? (

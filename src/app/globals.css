@@ -6619,3 +6619,46 @@ img {
     margin-top: 44px;
   }
 }
+
+/* Signature Work media strip (compact; opens the lightbox) */
+.work-media-strip {
+  display: grid;
+  grid-template-columns: 148px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  padding: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.work-media-thumb .media-open,
+.work-media-thumb .media-placeholder-box {
+  border-radius: 10px;
+}
+
+.work-media-text {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.work-media-label {
+  color: var(--accent);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.work-media-caption {
+  color: var(--fg-muted);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+@media (max-width: 640px) {
+  .work-media-strip {
+    grid-template-columns: 112px minmax(0, 1fr);
+  }
+}
