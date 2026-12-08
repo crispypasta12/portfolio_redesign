@@ -613,33 +613,48 @@ function renderPublicationAuthors(authors: string) {
   );
 }
 
-const hobbies = [
-  {
-    title: "Music",
-    image:
-      "https://res.cloudinary.com/dvgohigq8/image/upload/f_auto,q_auto/portfolio/gallery/USA/Tennessee/DSCF4943",
-  },
+type Hobby = {
+  title: string;
+  image?: string;
+  icon?: "gaming" | "electronics";
+};
+
+const hobbies: Hobby[] = [
   {
     title: "Photography",
     image:
       "https://res.cloudinary.com/dvgohigq8/image/upload/f_auto,q_auto/portfolio/gallery/USA/Chicago/DSCF5707",
   },
   {
-    title: "Traveling",
-    image:
-      "https://res.cloudinary.com/dvgohigq8/image/upload/f_auto,q_auto/portfolio/gallery/USA/New%20York/DSCF2088",
-  },
-  {
     title: "Gaming",
-    image:
-      "https://res.cloudinary.com/dvgohigq8/image/upload/f_auto,q_auto/portfolio/gallery/USA/Minnesota/DSCF1835",
+    icon: "gaming",
   },
   {
-    title: "Guitar Rig",
-    image:
-      "https://res.cloudinary.com/dvgohigq8/image/upload/f_auto,q_auto/portfolio/gallery/USA/Ohio/DSCF3254",
+    title: "Electronics",
+    icon: "electronics",
   },
 ];
+
+function HobbyIcon({ type }: { type: NonNullable<Hobby["icon"]> }) {
+  return (
+    <svg viewBox="0 0 100 100" className="hobby-icon" aria-hidden="true">
+      {type === "gaming" ? (
+        <>
+          <path d="M30 36 H70 C80 36 86 44 88 56 L90 68 C91 75 84 79 79 74 L70 64 H30 L21 74 C16 79 9 75 10 68 L12 56 C14 44 20 36 30 36 Z" />
+          <path d="M30 46 V58 M24 52 H36" />
+          <circle cx="66" cy="48" r="2.6" />
+          <circle cx="74" cy="56" r="2.6" />
+        </>
+      ) : (
+        <>
+          <rect x="34" y="34" width="32" height="32" rx="4" />
+          <rect x="42" y="42" width="16" height="16" rx="2" />
+          <path d="M42 34 V24 M50 34 V24 M58 34 V24 M42 66 V76 M50 66 V76 M58 66 V76 M34 42 H24 M34 50 H24 M34 58 H24 M66 42 H76 M66 50 H76 M66 58 H76" />
+        </>
+      )}
+    </svg>
+  );
+}
 
 const testimonials: Testimonial[] = [
   {
@@ -3204,13 +3219,19 @@ function Hobbies() {
       <SectionHeading
         label="// life"
         title="Hobbies & Life"
-        subtitle="Outside work: music, photography, travel, and hands-on tinkering"
+        subtitle="Outside work: photography, gaming, and hands-on electronics"
       />
       <Reveal>
         <div className="hobbies-grid">
           {hobbies.map((hobby) => (
             <article key={hobby.title} className="hobby-card">
-              <img src={hobby.image} alt={hobby.title} className="hobby-image" />
+              {hobby.image ? (
+                <img src={hobby.image} alt={hobby.title} className="hobby-image" />
+              ) : hobby.icon ? (
+                <div className="hobby-visual">
+                  <HobbyIcon type={hobby.icon} />
+                </div>
+              ) : null}
               <div className="hobby-overlay" />
               <span className="hobby-label">{hobby.title}</span>
             </article>

@@ -4911,15 +4911,36 @@ img {
   background: var(--bg-alt);
 }
 
-.hobby-card:nth-child(1),
-.hobby-card:nth-child(4) {
+.hobby-card {
   grid-column: span 4;
 }
 
-.hobby-card:nth-child(2),
-.hobby-card:nth-child(3),
-.hobby-card:nth-child(5) {
-  grid-column: span 4;
+.hobby-visual {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(60% 60% at 50% 40%, rgba(210, 140, 0, 0.14), transparent 70%),
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0 0 / 22px 22px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0 0 / 22px 22px,
+    var(--bg-alt);
+}
+
+.hobby-icon {
+  width: 42%;
+  max-width: 150px;
+  fill: none;
+  stroke: rgba(210, 140, 0, 0.85);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 14px rgba(210, 140, 0, 0.35));
+  transition: transform 0.35s ease;
+}
+
+.hobby-card:hover .hobby-icon {
+  transform: scale(1.06);
 }
 
 .hobby-image {
@@ -5402,6 +5423,10 @@ img {
 
   .hobby-card {
     grid-column: span 6 !important;
+  }
+
+  .hobby-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1 !important;
   }
 
   .dma-feature-card {
