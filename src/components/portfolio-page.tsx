@@ -10,6 +10,7 @@ import RadialOrbitalTimeline, { type RadialTimelineItem, type RadialTimelineRing
 import { LOCATION, SHOW_LOCATION } from "@/content/site";
 import { Reveal, SectionHeading } from "@/components/ui/section-primitives";
 import { Capabilities } from "@/components/sections/capabilities";
+import { Fabrication } from "@/components/sections/fabrication";
 import { navSectionIds, navSections } from "@/content/sections";
 
 type Highlight = {
@@ -3338,6 +3339,8 @@ export function PortfolioPage() {
             <TechStack />
             <div className="divider" />
             <Highlights />
+            <div className="divider" />
+            <Fabrication />
             <div className="divider" />
             <Experience />
             <div className="divider" />

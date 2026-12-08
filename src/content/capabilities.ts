@@ -78,5 +78,6 @@ export const capabilities: Capability[] = [
       "Tolerance and fit iteration, finishing",
       "Repeatable batch runs",
     ],
+    link: { href: "#fabrication", label: "See the fabrication work" },
   },
 ];

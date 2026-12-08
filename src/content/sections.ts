@@ -14,6 +14,7 @@ export const siteSections: readonly SiteSection[] = [
   { id: "capabilities", label: "Capabilities", inNav: true },
   { id: "stack", label: "Stack", inNav: false },
   { id: "work", label: "Work", inNav: true },
+  { id: "fabrication", label: "Fabrication", inNav: true },
   { id: "experience", label: "Experience", inNav: true },
   { id: "about", label: "About", inNav: true },
   { id: "publications", label: "Research", inNav: true },
