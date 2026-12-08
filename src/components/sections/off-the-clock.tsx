@@ -1,10 +1,13 @@
 "use client";
 
+import { GlowCard } from "@/components/ui/spotlight-card";
 import { Reveal } from "@/components/ui/section-primitives";
 
 type Pastime = {
   title: string;
-  /** External link; leave undefined to render a plain, non-clickable chip. */
+  /** Short line under the title: the handle or domain, or a note when there's no link. */
+  meta: string;
+  /** External link; leave undefined for a non-clickable tile. */
   href?: string;
   icon: React.ReactNode;
 };
@@ -12,6 +15,7 @@ type Pastime = {
 const pastimes: Pastime[] = [
   {
     title: "Photography",
+    meta: "framesbyraqueed.com",
     href: "https://www.framesbyraqueed.com/",
     icon: (
       <>
@@ -22,6 +26,7 @@ const pastimes: Pastime[] = [
   },
   {
     title: "Cinematography",
+    meta: "@framesbyraqueed",
     href: "https://www.instagram.com/framesbyraqueed/",
     icon: (
       <>
@@ -32,6 +37,7 @@ const pastimes: Pastime[] = [
   },
   {
     title: "3D Printing",
+    meta: "layercade.com",
     href: "https://www.layercade.com",
     icon: (
       <>
@@ -42,6 +48,7 @@ const pastimes: Pastime[] = [
   },
   {
     title: "Gaming",
+    meta: "Just for fun",
     icon: (
       <>
         <path d="M7 8h10a4 4 0 0 1 4 4l.6 4.2a2 2 0 0 1-3.5 1.6L16 15H8l-2.1 2.8a2 2 0 0 1-3.5-1.6L3 12a4 4 0 0 1 4-4Z" />
@@ -51,50 +58,60 @@ const pastimes: Pastime[] = [
   },
 ];
 
-/** Compact one-row strip below the closing CTA. Keeps the legacy #hobbies anchor. */
+function TileBody({ pastime }: { pastime: Pastime }) {
+  return (
+    <>
+      <span className="otc-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24">{pastime.icon}</svg>
+      </span>
+      <span className="otc-text">
+        <span className="otc-title">{pastime.title}</span>
+        <span className="otc-meta">{pastime.meta}</span>
+      </span>
+      {pastime.href ? (
+        <span className="otc-arrow" aria-hidden="true">
+          ↗
+        </span>
+      ) : null}
+    </>
+  );
+}
+
+/** Compact row of tiles below the closing CTA. Keeps the legacy #hobbies anchor. */
 export function OffTheClock() {
   return (
     <section className="page off-the-clock" id="hobbies" aria-labelledby="off-the-clock-title">
       <Reveal>
-        <div className="off-the-clock-inner">
-          <div className="off-the-clock-head">
+        <div className="otc-panel">
+          <div className="otc-head">
             <span className="section-label">{"// off the clock"}</span>
-            <h2 id="off-the-clock-title" className="off-the-clock-title">
+            <h2 id="off-the-clock-title" className="otc-heading">
               Off the clock
             </h2>
+            <p className="otc-sub">What I do when I&apos;m not writing firmware.</p>
           </div>
-          <ul className="off-the-clock-list">
-            {pastimes.map((pastime) => {
-              const content = (
-                <>
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    {pastime.icon}
-                  </svg>
-                  {pastime.title}
-                </>
-              );
-
-              return (
-                <li key={pastime.title}>
-                  {pastime.href ? (
-                    <a
-                      href={pastime.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="off-the-clock-item is-link"
-                      aria-label={`${pastime.title} (opens in a new tab)`}
-                    >
-                      {content}
-                      <span className="off-the-clock-arrow" aria-hidden="true">
-                        ↗
-                      </span>
-                    </a>
-                  ) : (
-                    <span className="off-the-clock-item">{content}</span>
-                  )}
-                </li>
-              );
-            })}
+          <ul className="otc-grid">
+            {pastimes.map((pastime) => (
+              <li key={pastime.title}>
+                {pastime.href ? (
+                  <a
+                    href={pastime.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`${pastime.title}: ${pastime.meta} (opens in a new tab)`}
+                    className="otc-link"
+                  >
+                    <GlowCard className="otc-tile is-link" glowColor="amber" customSize>
+                      <TileBody pastime={pastime} />
+                    </GlowCard>
+                  </a>
+                ) : (
+                  <GlowCard className="otc-tile" glowColor="amber" customSize>
+                    <TileBody pastime={pastime} />
+                  </GlowCard>
+                )}
+              </li>
+            ))}
           </ul>
         </div>
       </Reveal>
