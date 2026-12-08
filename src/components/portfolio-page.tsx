@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { BGPattern } from "@/components/ui/bg-pattern";
 import { ContainerScroll } from "@/components/ui/container-scroll-animation";
@@ -49,7 +50,10 @@ type EducationItem = {
   name: string;
   logo: string;
   degree: string;
+  gpa: string;
+  honors?: string;
   thesis: string;
+  thesisLink: { label: string; href: string; external?: boolean };
 };
 
 type Testimonial = {
@@ -59,6 +63,13 @@ type Testimonial = {
   role: string;
   image: string;
 };
+
+/** Ask Cloudinary for a width-limited rendition instead of the 2000px original. */
+function cloudinaryResize(url: string, width: number) {
+  return url.replace("/upload/f_auto,q_auto/", `/upload/f_auto,q_auto,c_limit,w_${width}/`);
+}
+
+const SCHOLAR_URL = "https://scholar.google.com/citations?user=tQTSPM0AAAAJ&hl=en";
 
 const typedPhrases = [
   "I'm Raqueed - Embedded Firmware Engineer",
@@ -483,13 +494,22 @@ const education: EducationItem[] = [
     name: "Texas A&M University - Kingsville",
     logo: "/uploads/studies_A_and_M.webp",
     degree: "M.S. Electrical & Electronics Engineering, 2020-2022",
+    gpa: "3.80 / 4.00",
+    honors: "Dean's Scholarship",
     thesis: "Thesis: AI-Based Ransomware Detection for Digital Substations",
+    thesisLink: { label: "Download thesis", href: "/uploads/Master%27s%20Thesis.pdf" },
   },
   {
     name: "American International University-Bangladesh (AIUB)",
     logo: "/uploads/studies_aiub.webp",
     degree: "B.S. Electrical & Electronics Engineering, 2016-2020",
+    gpa: "3.45 / 4.00",
     thesis: "Thesis: On-body Humidity Sensing Antenna for BAN Applications over 5G Networks",
+    thesisLink: {
+      label: "Published at IEEE IEMTRONICS 2020",
+      href: "https://doi.org/10.1109/IEMTRONICS51293.2020.9216331",
+      external: true,
+    },
   },
 ];
 
@@ -578,27 +598,26 @@ function useActiveSection(ids: string[]) {
   const [active, setActive] = useState(ids[0]);
 
   useEffect(() => {
-    const update = () => {
-      const scrollY = window.scrollY;
-      const triggerPoint = scrollY + window.innerHeight * 0.4;
-      let current = ids[0];
-      for (const id of ids) {
-        const el = document.getElementById(id);
-        if (el) {
-          const top = el.getBoundingClientRect().top + scrollY;
-          if (top <= triggerPoint) current = id;
-        }
-      }
-      setActive(current);
-    };
+    const visible = new Set<string>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) visible.add(entry.target.id);
+          else visible.delete(entry.target.id);
+        });
+        // Last section (in page order) crossing the 40% line wins; hold previous value in gaps.
+        const current = [...ids].reverse().find((id) => visible.has(id));
+        if (current) setActive(current);
+      },
+      { rootMargin: "-40% 0px -55% 0px" },
+    );
 
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update, { passive: true });
-    update();
-    return () => {
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-    };
+    ids.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    return () => observer.disconnect();
   }, [ids]);
 
   return active;
@@ -620,9 +639,15 @@ function CircuitCanvas() {
     const rows = 9;
     type GridNode = { gx: number; gy: number; phase: number };
 
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let isRunning = false;
+    let isOnScreen = true;
+    let dpr = 1;
+
     const resize = () => {
-      canvas.width = canvas.offsetWidth;
-      canvas.height = canvas.offsetHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = canvas.offsetWidth * dpr;
+      canvas.height = canvas.offsetHeight * dpr;
     };
 
     resize();
@@ -651,8 +676,9 @@ function CircuitCanvas() {
     const draw = () => {
       tick += 1;
 
-      const width = canvas.width;
-      const height = canvas.height;
+      const width = canvas.width / dpr;
+      const height = canvas.height / dpr;
+      context.setTransform(dpr, 0, 0, dpr, 0, 0);
       context.clearRect(0, 0, width, height);
       const nodeX = (value: { gx: number }) => (value.gx / columns) * width;
       const nodeY = (value: { gy: number }) => (value.gy / rows) * height;
@@ -710,13 +736,36 @@ function CircuitCanvas() {
         }
       });
 
-      animationFrame = window.requestAnimationFrame(draw);
+      if (isRunning) animationFrame = window.requestAnimationFrame(draw);
     };
 
-    draw();
+    const start = () => {
+      if (isRunning || reduceMotion || !isOnScreen || document.hidden) return;
+      isRunning = true;
+      animationFrame = window.requestAnimationFrame(draw);
+    };
+    const stop = () => {
+      isRunning = false;
+      window.cancelAnimationFrame(animationFrame);
+    };
+
+    const observer = new IntersectionObserver(([entry]) => {
+      isOnScreen = entry.isIntersecting;
+      if (isOnScreen) start();
+      else stop();
+    });
+    observer.observe(canvas);
+
+    const onVisibility = () => (document.hidden ? stop() : start());
+    document.addEventListener("visibilitychange", onVisibility);
+
+    draw(); // single static frame (also the only frame under reduced motion)
+    start();
 
     return () => {
-      window.cancelAnimationFrame(animationFrame);
+      stop();
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", onVisibility);
       window.removeEventListener("resize", resize);
     };
   }, []);
@@ -727,31 +776,27 @@ function CircuitCanvas() {
 function Hero({ totalCitations }: { totalCitations: number }) {
   const typed = useTypewriter(typedPhrases, 50);
   const heroRef = useRef<HTMLElement | null>(null);
-  const [mouse, setMouse] = useState({ x: 0.5, y: 0.5 });
 
+  // Pointer position goes straight to CSS variables so mouse movement never re-renders React.
   const onMove = useCallback((event: React.MouseEvent<HTMLElement>) => {
-    const bounds = heroRef.current?.getBoundingClientRect();
-    if (!bounds) return;
+    const node = heroRef.current;
+    if (!node) return;
+    const bounds = node.getBoundingClientRect();
 
-    setMouse({
-      x: (event.clientX - bounds.left) / bounds.width,
-      y: (event.clientY - bounds.top) / bounds.height,
-    });
+    node.style.setProperty("--mx", String((event.clientX - bounds.left) / bounds.width));
+    node.style.setProperty("--my", String((event.clientY - bounds.top) / bounds.height));
   }, []);
 
-  const avatarParallax = useMemo(() => {
-    const dx = (mouse.x - 0.5) * 2;
-    const dy = (mouse.y - 0.5) * 2;
-
-    return {
-      halo: {
-        transform: `translate3d(${dx * 10}px, ${dy * 10}px, 0) scale(1.02)`,
-      },
-      orbit: {
-        transform: `translate3d(${dx * -6}px, ${dy * -6}px, 0)`,
-      },
-    };
-  }, [mouse.x, mouse.y]);
+  const avatarParallax = {
+    halo: {
+      transform:
+        "translate3d(calc((var(--mx, 0.5) - 0.5) * 20px), calc((var(--my, 0.5) - 0.5) * 20px), 0) scale(1.02)",
+    },
+    orbit: {
+      transform:
+        "translate3d(calc((var(--mx, 0.5) - 0.5) * -12px), calc((var(--my, 0.5) - 0.5) * -12px), 0)",
+    },
+  };
 
   const headline = useMemo(() => {
     const text = "Firmware engineer with 4+ years\nbuilding production IoT platforms";
@@ -806,7 +851,8 @@ function Hero({ totalCitations }: { totalCitations: number }) {
       <div
         className="hero-spotlight"
         style={{
-          background: `radial-gradient(650px circle at ${mouse.x * 100}% ${mouse.y * 100}%, rgba(210,140,0,0.07), transparent 70%)`,
+          background:
+            "radial-gradient(650px circle at calc(var(--mx, 0.5) * 100%) calc(var(--my, 0.5) * 100%), rgba(210,140,0,0.07), transparent 70%)",
         }}
       />
       <div className="hero-content">
@@ -815,7 +861,7 @@ function Hero({ totalCitations }: { totalCitations: number }) {
           <div className="hero-avatar-orbit" style={avatarParallax.orbit} />
           <div className="hero-avatar-sweep" />
           <div className="hero-avatar-wrap">
-            <img src="/uploads/avatar.webp" alt="Syed Raqueed" className="hero-avatar" />
+            <Image src="/uploads/avatar.webp" alt="Syed Raqueed" className="hero-avatar" width={654} height={690} sizes="(max-width: 640px) 100px, 172px" priority />
           </div>
         </div>
         {SHOW_LOCATION ? <p className="hero-location">{LOCATION}</p> : null}
@@ -871,6 +917,12 @@ function Hero({ totalCitations }: { totalCitations: number }) {
               <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
             </svg>
             GitHub
+          </a>
+          <a href={SCHOLAR_URL} target="_blank" rel="noreferrer" className="hero-social-badge" aria-label="Google Scholar">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M5.242 13.769 0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/>
+            </svg>
+            Scholar
           </a>
         </div>
       </div>
@@ -2144,7 +2196,8 @@ function Highlights() {
               <DmaProjectHighlight />
             ) : (
               <article className="carousel-main">
-                <img key={active.image} src={active.image} alt={active.title} className="carousel-image" />
+                {/* eslint-disable-next-line @next/next/no-img-element -- Cloudinary already serves a resized, auto-format rendition */}
+                <img key={active.image} src={cloudinaryResize(active.image, 1200)} alt={active.title} className="carousel-image" width={1200} height={800} loading="lazy" decoding="async" />
                 <div className="carousel-body">
                   <h3>{active.title}</h3>
                   <p>{active.blurb}</p>
@@ -2819,7 +2872,7 @@ function Experience() {
             <GlowCard as="article" className="experience-card" glowColor="amber" customSize>
               <header className="experience-header">
                 <div className="logo-shell logo-wide">
-                  <img src={company.logo} alt={company.company} />
+                  <Image src={company.logo} alt={company.company} width={216} height={216} sizes="108px" />
                 </div>
                 <div>
                   <h3 className="experience-company">{company.company}</h3>
@@ -2865,17 +2918,30 @@ function Education() {
               <div className="education-accent" />
               <div className="education-column">
                 <div className="logo-shell education-logo-shell">
-                  <img src={item.logo} alt={item.name} />
+                  <Image src={item.logo} alt={item.name} width={192} height={192} sizes="96px" />
                 </div>
               </div>
               <div className="education-card-body">
                 <div className="education-head">
                   <h3>{item.name}</h3>
                   <p className="education-degree">{item.degree}</p>
+                  <div className="tag-row education-chips">
+                    <span className="tag">GPA {item.gpa}</span>
+                    {item.honors ? <span className="tag education-honor">{item.honors}</span> : null}
+                  </div>
                 </div>
                 <div className="education-thesis-block">
                   <span className="education-thesis-label">Thesis</span>
                   <p className="education-thesis">{item.thesis.replace(/^Thesis:\s*/, "")}</p>
+                  <a
+                    href={item.thesisLink.href}
+                    className="inline-link"
+                    {...(item.thesisLink.external
+                      ? { target: "_blank", rel: "noreferrer" }
+                      : { download: true })}
+                  >
+                    {item.thesisLink.label}
+                  </a>
                 </div>
               </div>
             </article>
@@ -2923,7 +2989,7 @@ function Testimonials() {
                 className="testimonial-card"
                 style={{ animationDelay: `${(index % testimonials.length) * 0.08}s` }}
               >
-                <img src={item.image} alt={item.name} className="testimonial-avatar" />
+                <Image src={item.image} alt={item.name} className="testimonial-avatar" width={112} height={112} sizes="56px" />
                 <div>
                   <p className="testimonial-quote">
                     &quot;<HighlightedQuote quote={item.quote} highlight={item.highlight} />&quot;
@@ -3064,6 +3130,7 @@ export function PortfolioPage() {
             <a href="mailto:raqueed@outlook.com">raqueed@outlook.com</a>
             <a href="https://linkedin.com/in/raqueed" target="_blank" rel="noreferrer">LinkedIn</a>
             <a href="https://github.com/crispypasta12" target="_blank" rel="noreferrer">GitHub</a>
+            <a href={SCHOLAR_URL} target="_blank" rel="noreferrer">Google Scholar</a>
           </div>
         </div>
       </footer>

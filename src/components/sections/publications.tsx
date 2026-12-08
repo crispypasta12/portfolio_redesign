@@ -14,12 +14,13 @@ import {
 import { GlowCard } from "@/components/ui/spotlight-card";
 import { Reveal, SectionHeading } from "@/components/ui/section-primitives";
 
-const areas: ResearchArea[] = ["Grid cybersecurity", "Firmware security", "Wireless & antennas"];
+const areas: ResearchArea[] = ["Grid cybersecurity", "Firmware security", "Wireless & antennas", "Additive manufacturing"];
 
 const areaClass: Record<ResearchArea, string> = {
   "Grid cybersecurity": "is-grid",
   "Firmware security": "is-firmware",
   "Wireless & antennas": "is-wireless",
+  "Additive manufacturing": "is-additive",
 };
 
 function Authors({ authors }: { authors: string }) {
@@ -37,7 +38,7 @@ function Authors({ authors }: { authors: string }) {
 }
 
 function roleLabel(publication: Publication) {
-  if (publication.kind === "M.S. thesis") return "Sole author";
+  if (authorList(publication.authors).length === 1) return "Sole author";
   return isLeadAuthor(publication) ? "Lead author" : "Co-author";
 }
 
@@ -86,8 +87,12 @@ function PublicationCard({
         <Authors authors={publication.authors} />
         <p className="pub-venue">
           {publication.venue}
-          <span aria-hidden="true"> · </span>
-          {publication.location}
+          {publication.location ? (
+            <>
+              <span aria-hidden="true"> · </span>
+              {publication.location}
+            </>
+          ) : null}
           <span className="sr-only">, {publication.year}</span>
         </p>
 
@@ -154,6 +159,16 @@ function PublicationCard({
               <span style={{ width: `${share}%` }} />
             </span>
           </>
+        ) : publication.kind === "Book chapter" ? (
+          <>
+            <span className="pub-cite-number is-doc" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z" />
+                <path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5M9 8h7M9 11.5h5" />
+              </svg>
+            </span>
+            <span className="pub-cite-label">forthcoming</span>
+          </>
         ) : (
           <>
             <span className="pub-cite-number is-doc" aria-hidden="true">
@@ -200,7 +215,7 @@ export function Publications() {
     { value: publicationStats.totalCitations, label: "Citations", note: "Google Scholar" },
     { value: publicationStats.papers, label: "IEEE papers", note: "+ M.S. thesis" },
     { value: publicationStats.hIndex, label: "h-index", note: `${publicationStats.years}` },
-    { value: publicationStats.i10Index, label: "i10-index", note: `Lead author on ${publicationStats.leadAuthored}` },
+    { value: publicationStats.i10Index, label: "i10-index", note: `First author on ${publicationStats.leadAuthored} of ${publicationStats.papers}` },
   ];
 
   return (

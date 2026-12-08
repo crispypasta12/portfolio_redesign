@@ -1,5 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap");
-
 :root {
   --bg: oklch(9% 0.012 240);
   --bg-alt: oklch(13% 0.014 240);
@@ -36,7 +34,7 @@ body {
     linear-gradient(180deg, rgba(255, 255, 255, 0.01), transparent 15%),
     var(--bg);
   color: var(--fg);
-  font-family: "Space Grotesk", sans-serif;
+  font-family: var(--font-sans), sans-serif;
   line-height: 1.6;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
@@ -253,7 +251,7 @@ img {
 .inline-link,
 .hero-meta span,
 .footer-inner a {
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-mono), monospace;
 }
 
 .nav-logo {
@@ -731,7 +729,7 @@ img {
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.04);
   color: var(--fg-muted);
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-mono), monospace;
   font-size: 0.7rem;
   text-decoration: none;
   transition:
@@ -766,7 +764,7 @@ img {
   opacity: 0;
   transform: translateX(-50%);
   color: var(--fg-faint);
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-mono), monospace;
   font-size: 0.68rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
@@ -881,7 +879,7 @@ img {
   background: transparent;
   color: rgba(255, 255, 255, 0.62);
   cursor: pointer;
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-mono), monospace;
   font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.06em;
@@ -1512,7 +1510,7 @@ img {
 .dma-copy-block h4,
 .dma-status-strip,
 .dma-node-kicker {
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-mono), monospace;
 }
 
 .dma-eyebrow {
@@ -1748,7 +1746,7 @@ img {
   border-radius: 8px;
   background: rgba(83, 146, 255, 0.075);
   color: rgba(255, 255, 255, 0.76);
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-mono), monospace;
   font-size: 0.52rem;
 }
 
@@ -1784,7 +1782,7 @@ img {
 .dma-buffer em {
   margin-left: auto;
   color: var(--accent);
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-mono), monospace;
   font-size: 0.65rem;
   font-style: normal;
 }
@@ -1880,7 +1878,7 @@ img {
   gap: 7px;
   margin-top: 6px;
   color: rgba(255, 255, 255, 0.72);
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-mono), monospace;
   font-size: 0.58rem;
 }
 
@@ -1970,7 +1968,7 @@ img {
 .test-framework-results,
 .test-framework-hover-detail,
 .test-framework-error-flicker {
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-mono), monospace;
 }
 
 .test-framework-eyebrow {
@@ -2310,7 +2308,7 @@ img {
   border-radius: 8px;
   background: rgba(8, 12, 20, 0.92);
   color: rgba(255, 255, 255, 0.78);
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-mono), monospace;
   font-size: 0.58rem;
 }
 
@@ -2508,7 +2506,7 @@ img {
 .memmap-diff-row,
 .memmap-metrics span,
 .memmap-table {
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-mono), monospace;
 }
 
 .memmap-eyebrow {
@@ -2864,7 +2862,7 @@ img {
   overflow: hidden;
   padding: 4px 6px;
   border-radius: 7px;
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-mono), monospace;
   font-size: 0.48rem;
   line-height: 1.2;
   text-overflow: ellipsis;
@@ -2903,7 +2901,7 @@ img {
 .memmap-cluster strong {
   width: 46px;
   color: rgba(255, 255, 255, 0.72);
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-mono), monospace;
   font-size: 0.5rem;
   font-weight: 500;
 }
@@ -3107,7 +3105,7 @@ img {
 .ble-scan-filter-status,
 .ble-scan-stack-layer,
 .ble-scan-output {
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-mono), monospace;
 }
 
 .ble-scan-eyebrow {
@@ -3687,7 +3685,7 @@ img {
 .iot-logger-network,
 .iot-logger-cloud,
 .iot-logger-status-strip {
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-mono), monospace;
 }
 
 .iot-logger-eyebrow {
@@ -4552,7 +4550,7 @@ img {
   font-size: 0.72rem;
   text-transform: uppercase;
   letter-spacing: 0.18em;
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-mono), monospace;
 }
 
 .education-card:hover {
@@ -4788,7 +4786,8 @@ img {
 
 .footer-links {
   display: flex;
-  gap: 20px;
+  flex-wrap: wrap;
+  gap: 8px 20px;
   align-items: center;
 }
 
@@ -5336,31 +5335,72 @@ img {
   }
 
   .section {
-    padding: 72px 0;
+    padding-block: 72px;
   }
 
   .hero {
     min-height: auto;
-    padding-top: 120px;
+    padding-top: 84px;
+    padding-bottom: 48px;
   }
 
   .hero-avatar-stage {
-    width: 184px;
-    height: 184px;
-    margin-bottom: 18px;
+    width: 128px;
+    height: 128px;
+    margin-bottom: 10px;
   }
 
   .hero-avatar-wrap {
-    inset: 26px;
+    inset: 18px;
   }
 
 
+  .hero-badge {
+    margin-bottom: 16px;
+  }
+
   .hero-title {
-    max-width: 13ch;
+    max-width: 15ch;
+    margin-bottom: 14px;
+    font-size: clamp(2rem, 9vw, 2.35rem);
+  }
+
+  .headline-char {
+    animation-duration: 0.3s;
+  }
+
+  .hero-subline {
+    min-height: 3.5em;
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+    line-height: 1.6;
   }
 
   .hero-supporting {
-    font-size: 0.92rem;
+    margin-bottom: 20px;
+    font-size: 0.88rem;
+    line-height: 1.65;
+  }
+
+  .hero-actions {
+    gap: 10px;
+  }
+
+  .hero-actions .button {
+    min-height: 44px;
+    padding: 10px 20px;
+  }
+
+  .hero-stats {
+    margin-top: 22px;
+  }
+
+  .hero-meta {
+    display: none;
+  }
+
+  .scroll-hint {
+    display: none;
   }
 
   .cta-card {
@@ -6023,6 +6063,10 @@ img {
 
 .is-wireless {
   --area: 96, 205, 150;
+}
+
+.is-additive {
+  --area: 196, 140, 255;
 }
 
 .pub-overview {
@@ -7071,6 +7115,21 @@ img {
   .otc-meta {
     font-size: 0.6rem;
   }
+}
+
+/* Education: GPA / honors chips and thesis link */
+.education-chips {
+  margin-top: 10px;
+}
+
+.tag.education-honor {
+  border-color: rgba(210, 140, 0, 0.35);
+  background: rgba(210, 140, 0, 0.1);
+  color: var(--accent-strong);
+}
+
+.education-thesis-block .inline-link {
+  justify-self: start;
 }
 
 /* Nav collapse: the desktop pill needs ~950px for eight items (it already overflowed

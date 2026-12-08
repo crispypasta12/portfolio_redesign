@@ -1,7 +1,11 @@
 // Publications, synced to Google Scholar. Citation counts drive the stats, the chart,
 // and the hero total, so update them here only.
 
-export type ResearchArea = "Grid cybersecurity" | "Firmware security" | "Wireless & antennas";
+export type ResearchArea =
+  | "Grid cybersecurity"
+  | "Firmware security"
+  | "Wireless & antennas"
+  | "Additive manufacturing";
 
 export type Publication = {
   id: string;
@@ -12,8 +16,9 @@ export type Publication = {
   venue: string;
   /** Short venue tag, e.g. "eGRID". */
   venueShort: string;
-  kind: "Conference paper" | "M.S. thesis";
+  kind: "Conference paper" | "M.S. thesis" | "Book chapter";
   location: string;
+  /** Four-digit year, or a status such as "In prep" for unpublished work. */
   year: string;
   citations: number | null;
   doi: string | null;
@@ -145,6 +150,24 @@ export const publications: Publication[] = [
       "Master's thesis expanding on the ransomware detection research for digital substations, covering attack modeling and CNN-based detection methods with broader experimental analysis.",
     keywords: ["ransomware", "AI", "CNN", "smart grid", "substation", "thesis"],
   },
+  {
+    id: "chapter-3d-printing-fluid-devices",
+    title: "Basics of 3D Printing for Fluid Devices",
+    shortTitle: "Book chapter: 3D printing for fluid devices",
+    authors: "S. R. B. Alvee",
+    venue: "Chapter 2 in Water Purification by 3D-Printing Devices (Wiley–Scrivener)",
+    venueShort: "Wiley",
+    kind: "Book chapter",
+    location: "",
+    year: "In prep",
+    citations: null,
+    doi: null,
+    funding: null,
+    area: "Additive manufacturing",
+    abstract:
+      "Book chapter in preparation for Water Purification by 3D-Printing Devices, published by Wiley–Scrivener.",
+    keywords: ["3D printing", "fluid devices", "water purification"],
+  },
 ];
 
 const selfAuthorPattern = /^(?:S\.?\s*R\.?\s*B\.?\s*Alvee|S\.?\s*R\.?\s*Bin\s+Alvee)$/;
@@ -164,12 +187,15 @@ export function isLeadAuthor(publication: Publication) {
 const cited = publications.filter((publication) => publication.citations !== null);
 const citationCounts = cited.map((publication) => publication.citations ?? 0).sort((a, b) => b - a);
 
+const publishedYears = publications.map((p) => Number(p.year)).filter((year) => Number.isFinite(year));
+
 export const publicationStats = {
   totalCitations: citationCounts.reduce((sum, count) => sum + count, 0),
   papers: publications.filter((publication) => publication.kind === "Conference paper").length,
-  leadAuthored: publications.filter(isLeadAuthor).length,
+  /** First-authored conference papers only (the thesis and chapter are sole-authored). */
+  leadAuthored: publications.filter((p) => p.kind === "Conference paper" && isLeadAuthor(p)).length,
   hIndex: citationCounts.filter((count, index) => count >= index + 1).length,
   i10Index: citationCounts.filter((count) => count >= 10).length,
   maxCitations: citationCounts[0] ?? 0,
-  years: `${Math.min(...publications.map((p) => Number(p.year)))}–${Math.max(...publications.map((p) => Number(p.year)))}`,
+  years: `${Math.min(...publishedYears)}–${Math.max(...publishedYears)}`,
 };
