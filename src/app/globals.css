@@ -6687,3 +6687,12 @@ img {
     gap: 2px;
   }
 }
+
+/* ≤640px, sections lose side padding (an existing `.section` rule overrides `.page`);
+   cards are full-bleed by design, but loose text in the new sections needs an inset. */
+@media (max-width: 640px) {
+  .fab-intro-copy,
+  .fab-subhead {
+    padding-inline: 20px;
+  }
+}
